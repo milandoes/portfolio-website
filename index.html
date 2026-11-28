@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milan Paudel — Electronics, Communication & Information Engineering student specializing in Embedded Systems, RF Engineering, Network Security, and AI.">
+  <meta name="keywords" content="Milan Paudel, Embedded Systems, RF Engineering, Cybersecurity, IoT, ESP32, Indoor Localization, Nepal">
+  <meta name="author" content="Milan Paudel">
+  <meta name="theme-color" content="#0B0F17">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Milan Paudel — Embedded Systems, RF & Network Security">
+  <meta property="og:description" content="Engineering portfolio of Milan Paudel: ESP32 sensor networks, wireless indoor localization research, and statistical network anomaly detection.">
+  <meta property="og:type" content="website">
+
+  <title>Milan Paudel — Embedded Systems, RF &amp; Network Security</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#hero" class="brand" aria-label="Milan Paudel Home">
+        <span class="brand-mark" aria-hidden="true">MP</span>
+        <span class="brand-text">Milan Paudel</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn cmd-trigger" id="cmd-trigger" aria-label="Open quick navigation menu (Ctrl+K)" title="Quick Jump (Ctrl+K)">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle theme">
+          <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Embedded Systems, Cybersecurity, AI/ML &amp; Robotics</span>
+          </div>
+
+          <h1 class="hero-title">
+            Engineering reliable systems from <span class="text-accent">RF hardware</span> to <span class="text-accent">network security</span>.
+          </h1>
+
+          <p class="hero-lead">
+            I'm <strong>Milan Paudel</strong>, a 6th-semester Electronics, Communication &amp; Information Engineering (BEI) student at IOE Pashchimanchal Campus and Senior Member at the Robotics Club (WRC). I build ESP32 sensor networks, research GPS-independent indoor positioning, and develop packet-level anomaly detection tools.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Get in Touch</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="copy-email-hero" data-email="milan1paudel@gmail.com">
+              <i class="far fa-copy" aria-hidden="true"></i>
+              <span>milan1paudel@gmail.com</span>
+            </button>
+          </div>
+
+          <dl class="hero-highlights">
+            <div class="highlight-item">
+              <dt>Robotics Club (WRC)</dt>
+              <dd>3 Years · Senior Member</dd>
+            </div>
+            <div class="highlight-item">
+              <dt>Primary Hardware</dt>
+              <dd>ESP32 · Microstrip RF</dd>
+            </div>
+            <div class="highlight-item">
+              <dt>Core Languages</dt>
+              <dd>C · C++ · Python · JS</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-visual" aria-label="Engineer profile summary">
+          <div class="profile-card">
+            <div class="profile-card-top">
+              <div class="avatar-frame">
+                <img src="assets/photooo1.png" alt="Portrait of Milan Paudel" class="profile-photo" loading="eager">
+              </div>
+              <div class="profile-identity">
+                <h2>Milan Paudel</h2>
+                <p>BEI Engineering Student</p>
+                <span class="location-tag"><i class="fas fa-location-dot" aria-hidden="true"></i> Pokhara, Nepal</span>
+              </div>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-specs">
+              <div class="spec-row">
+                <span class="spec-label">Institution</span>
+                <span class="spec-val">IOE Pashchimanchal Campus</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Semester</span>
+                <span class="spec-val">6th Semester (Current)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Domains</span>
+                <span class="spec-val">Embedded · RF · Security · AI</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Active Research</span>
+                <span class="spec-val">Open IPS (Wi-Fi RSSI / UWB)</span>
+              </div>
+            </div>
+
+            <div class="profile-socials">
+              <a href="https://github.com/milandoes" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/milanpaudel7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:milan1paudel@gmail.com" aria-label="Send email">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Engineering Approach -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Overview</span>
+          <h2 class="section-title">Bridging physical signals and resilient software</h2>
+          <p class="section-desc">
+            My work sits at the intersection of low-level embedded hardware, wireless propagation, and defensive network engineering.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="surface-card about-narrative reveal">
+            <h3>Engineering Background</h3>
+            <p>
+              As a 6th-semester Electronics, Communication and Information Engineering student at IOE Pashchimanchal Campus, I approach software with a hardware-first mindset—understanding how packets, RF waves, and microcontroller constraints behave beneath the abstraction layer.
+            </p>
+            <p>
+              Over three years in the university Robotics Club (WRC), progressing from General Member to Senior Member, I have focused on ESP32-based sensor networks, antenna behavior, and wireless experimentation while deepening my practical skills in cybersecurity and statistical traffic analysis.
+            </p>
+          </article>
+
+          <div class="pillars-grid">
+            <article class="surface-card pillar-card reveal">
+              <div class="pillar-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+              <h3>Embedded &amp; Firmware</h3>
+              <p>Designing multi-node ESP32 relay topologies, sensor acquisition loops, and deterministic C/C++ firmware in Arduino IDE and VS Code.</p>
+            </article>
+            <article class="surface-card pillar-card reveal">
+              <div class="pillar-icon"><i class="fas fa-tower-broadcast" aria-hidden="true"></i></div>
+              <h3>RF &amp; Indoor Positioning</h3>
+              <p>Researching GPS-independent localization with Wi-Fi RSSI, directional and microstrip patch antennas, TDOA, AOA, and UWB.</p>
+            </article>
+            <article class="surface-card pillar-card reveal">
+              <div class="pillar-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+              <h3>Network Security</h3>
+              <p>Building raw packet capture pipelines, extracting protocol features, and applying z-score statistical baselining for anomaly detection.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Selected Work</span>
+          <h2 class="section-title">Engineering Projects &amp; Research</h2>
+          <p class="section-desc">
+            Systems built from first principles—from zero-dependency 3D perspective rendering to statistical packet inspection and RF localization.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Featured with Interactive Canvas Topology -->
+          <article class="surface-card project-featured reveal">
+            <div class="project-featured-content">
+              <div class="project-meta-top">
+                <span class="project-category"><i class="fas fa-cube" aria-hidden="true"></i> IoT &amp; Graphics</span>
+                <span class="project-badge">Zero Dependencies</span>
+              </div>
+              <h3 class="project-name">3D IoT Network Visualizer</h3>
+              <p class="project-summary">
+                A 3D network visualization tool built in pure HTML, CSS, and JavaScript without external rendering libraries to inspect an ESP32 IoT sensor network in real time. Computes 3D perspective projection from scratch and animates directional RF signal particles—distinguishing inbound telemetry from outbound data forwarding—with full keyboard and mouse camera controls.
+              </p>
+
+              <dl class="project-specs">
+                <div>
+                  <dt>Architecture</dt>
+                  <dd>3 ESP32 Relay Nodes + Mobile Bot + Collector Node</dd>
+                </div>
+                <div>
+                  <dt>Implementation</dt>
+                  <dd>Custom 3D perspective projection &amp; particle engine</dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>Real-time visibility into multi-hop RF signal flow</dd>
+                </div>
+              </dl>
+
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Vanilla JavaScript</li>
+                <li>3D Projection</li>
+                <li>ESP32</li>
+                <li>IoT Telemetry</li>
+              </ul>
+            </div>
+
+            <div class="project-interactive-pane">
+              <div class="pane-header">
+                <span class="pane-title">Interactive Topology Preview</span>
+                <span class="pane-hint">Drag to rotate · <span class="legend-in">● Inbound</span> <span class="legend-out">● Outbound</span></span>
+              </div>
+              <canvas id="iot-topology-canvas" width="460" height="320" aria-label="Interactive 3D topology simulation of 3 ESP32 relay nodes, a mobile bot, and a collector node"></canvas>
+            </div>
+          </article>
+
+          <div class="projects-two-col">
+            <!-- Project 2 -->
+            <article class="surface-card project-card reveal">
+              <div class="project-meta-top">
+                <span class="project-category"><i class="fas fa-shield-halved" aria-hidden="true"></i> Cybersecurity</span>
+                <span class="project-badge">Course Project</span>
+              </div>
+              <h3 class="project-name">Intelligent Network Traffic Anomaly Detector</h3>
+              <p class="project-summary">
+                Developed for Software Systems Engineering to monitor and protect IoT gateways and enterprise links. Captures raw network packets, extracts source IP, payload size, and protocol metadata, establishes a statistical baseline (mean and standard deviation) of normal traffic, and flags anomalous spikes via z-score thresholds.
+              </p>
+
+              <div class="pipeline-strip" aria-label="Detection pipeline">
+                <span>Packet Capture</span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <span>Feature Extraction</span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <span>Baseline (μ, σ)</span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <span>Z-Score Alert</span>
+              </div>
+
+              <dl class="project-specs compact">
+                <div>
+                  <dt>Target Use Case</dt>
+                  <dd>IoT gateway defense, enterprise monitoring &amp; DDoS prevention</dd>
+                </div>
+              </dl>
+
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>Python</li>
+                <li>Packet Analysis</li>
+                <li>Z-Score Modeling</li>
+                <li>Network Security</li>
+              </ul>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="surface-card project-card reveal">
+              <div class="project-meta-top">
+                <span class="project-category"><i class="fas fa-satellite-dish" aria-hidden="true"></i> RF Research</span>
+                <span class="project-badge badge-active">Active Research</span>
+              </div>
+              <h3 class="project-name">Wireless Indoor Localization (Open IPS)</h3>
+              <p class="project-summary">
+                Ongoing research into GPS-independent indoor positioning and antenna systems. Evaluates Wi-Fi RSSI fingerprinting and ranging behavior on ESP32 hardware alongside directional and microstrip patch antennas, comparing RSSI, TDOA, AOA, and UWB localization strategies.
+              </p>
+
+              <div class="pipeline-strip" aria-label="Localization modalities">
+                <span>Wi-Fi RSSI</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span>TDOA</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span>AOA</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span>UWB</span>
+              </div>
+
+              <dl class="project-specs compact">
+                <div>
+                  <dt>Hardware Focus</dt>
+                  <dd>ESP32 transceivers &amp; microstrip patch antenna characterization</dd>
+                </div>
+              </dl>
+
+              <ul class="tech-tags" aria-label="Technologies used">
+                <li>ESP32</li>
+                <li>RF Hardware</li>
+                <li>Microstrip Antennas</li>
+                <li>Indoor Positioning</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Capabilities -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Technical Stack</span>
+          <h2 class="section-title">Core Capabilities &amp; Tooling</h2>
+          <p class="section-desc">
+            A practical toolkit grounded in systems programming, hardware prototyping, and network instrumentation.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="surface-card cap-card reveal">
+            <div class="cap-header">
+              <i class="fas fa-code" aria-hidden="true"></i>
+              <h3>Systems &amp; Application Code</h3>
+              <span class="cap-tier">Core</span>
+            </div>
+            <p>Firmware and tooling written with attention to memory, latency, and clean abstractions.</p>
+            <ul class="cap-list">
+              <li><strong>C &amp; C++</strong> — Microcontroller logic, memory-aware routines</li>
+              <li><strong>Python</strong> — Packet capture, feature pipelines, statistical modeling</li>
+              <li><strong>HTML / CSS / JS</strong> — Dependency-free interactive 3D visualizations</li>
+            </ul>
+          </article>
+
+          <article class="surface-card cap-card reveal">
+            <div class="cap-header">
+              <i class="fas fa-microchip" aria-hidden="true"></i>
+              <h3>Embedded &amp; RF Hardware</h3>
+              <span class="cap-tier">Applied</span>
+            </div>
+            <p>Prototyping connected hardware nodes and characterizing wireless links indoors.</p>
+            <ul class="cap-list">
+              <li><strong>ESP32 &amp; Arduino IDE</strong> — Relay nodes, sensor acquisition, telemetry</li>
+              <li><strong>Wireless Systems</strong> — Wi-Fi RSSI positioning, RSSI / TDOA / AOA / UWB</li>
+              <li><strong>Antenna Work</strong> — Directional &amp; microstrip patch antenna evaluation</li>
+            </ul>
+          </article>
+
+          <article class="surface-card cap-card reveal">
+            <div class="cap-header">
+              <i class="fas fa-network-wired" aria-hidden="true"></i>
+              <h3>Security, Networking &amp; AI</h3>
+              <span class="cap-tier">Applied &amp; Active</span>
+            </div>
+            <p>Observing network traffic behavior and applying structured AI workflows.</p>
+            <ul class="cap-list">
+              <li><strong>Network Programming</strong> — Raw packet inspection &amp; baseline profiling</li>
+              <li><strong>Cybersecurity</strong> — Anomaly detection, IoT gateway threat awareness</li>
+              <li><strong>AI &amp; Prompting</strong> — Generative AI foundations &amp; prompt engineering</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Current Focus -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Experience &amp; Focus</span>
+          <h2 class="section-title">Leadership &amp; Current Roadmap</h2>
+        </div>
+
+        <div class="exp-focus-grid">
+          <article class="surface-card experience-card reveal">
+            <div class="exp-badge-row">
+              <span class="exp-status">3 Years</span>
+              <span class="exp-org-tag">IOE Pashchimanchal Campus</span>
+            </div>
+            <h3>Robotics Club (WRC)</h3>
+            <p class="exp-roles">
+              <strong>Senior Member</strong> <span class="muted">· previously General Member</span>
+            </p>
+            <ul class="clean-list">
+              <li>Progressed from General Member to Senior Member across three years of active technical participation.</li>
+              <li>Focused club engineering work on embedded systems integration and RF / wireless experimentation.</li>
+              <li>Collaborated on multi-node hardware prototyping, telemetry testing, and peer technical mentorship.</li>
+            </ul>
+            <ul class="tech-tags">
+              <li>Embedded Systems</li>
+              <li>Robotics</li>
+              <li>RF Experimentation</li>
+            </ul>
+          </article>
+
+          <article class="surface-card roadmap-card reveal">
+            <div class="exp-badge-row">
+              <span class="exp-status">2026 Focus</span>
+              <span class="exp-org-tag">Active Direction</span>
+            </div>
+            <h3>What I'm Building &amp; Exploring</h3>
+            <div class="roadmap-list">
+              <div class="roadmap-item">
+                <span class="roadmap-key">Deepening</span>
+                <span class="roadmap-val">Cybersecurity fundamentals, traffic inspection &amp; anomaly detection</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-key">Building</span>
+                <span class="roadmap-val">Intelligent Network Traffic Anomaly Detector &amp; Open IPS localization</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-key">Exploring</span>
+                <span class="roadmap-val">RF &amp; microstrip patch antenna systems, Generative AI workflows</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-key">Open To</span>
+                <span class="roadmap-val">Internships &amp; research in Embedded Systems, Security, AI/ML &amp; Robotics</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Credentials</span>
+          <h2 class="section-title">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <article class="surface-card edu-card reveal">
+            <div class="cred-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+            <div class="cred-body">
+              <span class="cred-kicker">Undergraduate Degree</span>
+              <h3>Bachelor of Electronics, Communication &amp; Information Engineering (BEI)</h3>
+              <p class="cred-meta">
+                <a href="https://ioepas.edu.np/" target="_blank" rel="noopener noreferrer">IOE Pashchimanchal Campus</a> · Pokhara, Nepal
+              </p>
+              <span class="cred-pill">6th Semester (Current)</span>
+            </div>
+          </article>
+
+          <div class="certs-column">
+            <article class="surface-card cert-card reveal">
+              <div class="cert-info">
+                <span class="cred-kicker">Coursera Specialization</span>
+                <h3>Introduction to Generative AI Learning Path</h3>
+              </div>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/SSNMXXQNTCPS" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>Verify</span>
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="surface-card cert-card reveal">
+              <div class="cert-info">
+                <span class="cred-kicker">Coursera Specialization</span>
+                <h3>Google Prompting Essentials</h3>
+              </div>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/ABHRDTW9QP6R" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>Verify</span>
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / Contact</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-desc">
+            Available for embedded systems, RF research, cybersecurity, and software engineering collaborations.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-channels reveal">
+            <a href="mailto:milan1paudel@gmail.com" class="surface-card channel-card">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <div>
+                <span class="channel-name">Email</span>
+                <span class="channel-handle">milan1paudel@gmail.com</span>
+              </div>
+              <i class="fas fa-arrow-right channel-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://github.com/milandoes" target="_blank" rel="noopener noreferrer" class="surface-card channel-card">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <div>
+                <span class="channel-name">GitHub</span>
+                <span class="channel-handle">github.com/milandoes</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square channel-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/milanpaudel7/" target="_blank" rel="noopener noreferrer" class="surface-card channel-card">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+              <div>
+                <span class="channel-name">LinkedIn</span>
+                <span class="channel-handle">in/milanpaudel7</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square channel-arrow" aria-hidden="true"></i>
+            </a>
+
+            <div class="social-row">
+              <a href="https://www.instagram.com/milanpaudel210/" target="_blank" rel="noopener noreferrer" class="surface-card social-mini">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                <span>Instagram</span>
+              </a>
+              <a href="https://www.facebook.com/milanpaudel7777" target="_blank" rel="noopener noreferrer" class="surface-card social-mini">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+                <span>Facebook</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="surface-card contact-form reveal" id="contact-form" novalidate>
+            <h3>Send a Direct Inquiry</h3>
+            <p class="form-note">Composes an email directly in your default mail client, or copies the formatted message to your clipboard.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                <span class="form-error" id="name-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+                <span class="form-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Topic</label>
+              <input type="text" id="subject" name="subject" placeholder="Project collaboration, internship, or research">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Tell me about what you're building..."></textarea>
+              <span class="form-error" id="message-error" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Open in Email Client</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="copy-inquiry-btn">
+                <i class="far fa-copy" aria-hidden="true"></i>
+                <span>Copy Message</span>
+              </button>
+            </div>
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark small" aria-hidden="true">MP</span>
+        <div>
+          <p class="footer-quote">"Every signal tells a story — I just build the receivers."</p>
+          <p class="footer-copy">&copy; 2026 Milan Paudel · Pokhara, Nepal</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/milandoes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/milanpaudel7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+        <a href="mailto:milan1paudel@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Command Palette (Ctrl+K) -->
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title" hidden>
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-panel">
+      <div class="cmd-input-wrap">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="text" id="cmd-input" placeholder="Jump to section or run action..." autocomplete="off" aria-label="Command palette search">
+        <kbd>Esc</kbd>
+      </div>
+      <span id="cmd-modal-title" class="sr-only">Quick Navigation Menu</span>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
