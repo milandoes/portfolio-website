@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 ![Header](https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,100:8AFF57&height=200&section=header&text=MILAN%20PAUDEL&fontSize=48&fontColor=8AFF57&fontAlignY=35&desc=Embedded%20Systems%20%7C%20Cybersecurity%20%7C%20AI&descAlignY=58&descColor=FFFFFF&animation=fadeIn)
@@ -252,3 +253,6 @@ current_focus:
 ![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:8AFF57&height=120&section=footer)
 
 </div>
+=======
+# portfolio-website
+>>>>>>> a1760c136243c23f0a98935c2ce24c29c6d3ada5
