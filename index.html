@@ -7,6 +7,9 @@
   <meta name="keywords" content="Milan Paudel, Embedded Systems, RF Engineering, Cybersecurity, IoT, ESP32, Indoor Localization, Nepal">
   <meta name="author" content="Milan Paudel">
   <meta name="theme-color" content="#0B0F17">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'none';">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F17'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2334D399' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2334D399'%3EMP%3C/text%3E%3C/svg%3E">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Milan Paudel — Embedded Systems, RF & Network Security">
@@ -21,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -75,7 +78,7 @@
           </div>
 
           <h1 class="hero-title">
-            Engineering reliable systems from <span class="text-accent">RF hardware</span> to <span class="text-accent">network security</span>.
+            Engineering <span class="text-accent">intelligent, connected, and secure</span> systems through electronics, robotics, artificial intelligence, and cybersecurity.
           </h1>
 
           <p class="hero-lead">
@@ -114,15 +117,16 @@
 
         <aside class="hero-visual" aria-label="Engineer profile summary">
           <div class="profile-card">
-            <div class="profile-card-top">
-              <div class="avatar-frame">
-                <img src="assets/photooo1.png" alt="Portrait of Milan Paudel" class="profile-photo" loading="eager">
-              </div>
-              <div class="profile-identity">
+            <div class="portrait-frame">
+              <img src="assets/portrait.jpg" alt="Monochrome studio portrait of Milan Paudel" class="profile-photo" width="768" height="1024" loading="eager" decoding="async" fetchpriority="high">
+            </div>
+
+            <div class="profile-identity">
+              <div>
                 <h2>Milan Paudel</h2>
                 <p>BEI Engineering Student</p>
-                <span class="location-tag"><i class="fas fa-location-dot" aria-hidden="true"></i> Pokhara, Nepal</span>
               </div>
+              <span class="location-tag"><i class="fas fa-location-dot" aria-hidden="true"></i> Pokhara, Nepal</span>
             </div>
 
             <div class="profile-divider"></div>
@@ -566,24 +570,24 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                <input type="text" id="name" name="name" required maxlength="100" placeholder="Your name" autocomplete="name">
                 <span class="form-error" id="name-error" role="alert"></span>
               </div>
               <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+                <input type="email" id="email" name="email" required maxlength="150" placeholder="you@example.com" autocomplete="email">
                 <span class="form-error" id="email-error" role="alert"></span>
               </div>
             </div>
 
             <div class="form-group">
               <label for="subject">Topic</label>
-              <input type="text" id="subject" name="subject" placeholder="Project collaboration, internship, or research">
+              <input type="text" id="subject" name="subject" maxlength="120" placeholder="Project collaboration, internship, or research">
             </div>
 
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" required placeholder="Tell me about what you're building..."></textarea>
+              <textarea id="message" name="message" rows="4" required maxlength="1200" placeholder="Tell me about what you're building..."></textarea>
               <span class="form-error" id="message-error" role="alert"></span>
             </div>
 
@@ -643,6 +647,6 @@
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -40,17 +40,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // --- Safe Storage Helper ---
+  function readStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }
+
   // --- Theme Toggle ---
   const themeToggle = document.getElementById('theme-toggle');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  const savedTheme = localStorage.getItem('portfolio-theme');
+  let onThemeChange = null;
+  const savedTheme = readStorage('portfolio-theme');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     applyTheme(savedTheme);
   }
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+    writeStorage('portfolio-theme', theme);
     if (themeToggle) {
       const icon = themeToggle.querySelector('i');
       if (icon) {
@@ -59,6 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (metaTheme) {
       metaTheme.setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8FAFC');
+    }
+    if (typeof onThemeChange === 'function') {
+      onThemeChange();
     }
   }
 
@@ -97,11 +118,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Scroll Progress, Header, Active Nav ---
-  const sections = document.querySelectorAll('main section[id]');
-  const navItems = document.querySelectorAll('.nav-links a');
+  // --- Scroll Progress, Header, Active Nav (rAF-throttled) ---
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const navItems = [...document.querySelectorAll('.nav-links a')];
+  let sectionMetrics = [];
+  let scrollTicking = false;
+
+  function computeSectionMetrics() {
+    sectionMetrics = sections.map(sec => ({
+      id: sec.id,
+      top: sec.offsetTop,
+      bottom: sec.offsetTop + sec.offsetHeight
+    }));
+  }
 
   function updateOnScroll() {
+    scrollTicking = false;
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
@@ -111,20 +143,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backToTop) backToTop.classList.toggle('visible', scrollY > 420);
 
     const marker = scrollY + 140;
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const bottom = top + sec.offsetHeight;
-      if (marker >= top && marker < bottom) {
-        const id = sec.getAttribute('id');
-        navItems.forEach(a => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-        });
-      }
-    });
+    const active = sectionMetrics.find(s => marker >= s.top && marker < s.bottom);
+    if (active) {
+      navItems.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${active.id}`);
+      });
+    }
   }
 
-  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }
+
+  computeSectionMetrics();
   updateOnScroll();
+  window.addEventListener('load', () => {
+    computeSectionMetrics();
+    updateOnScroll();
+  }, { once: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      computeSectionMetrics();
+      updateOnScroll();
+    });
+  }
+  window.addEventListener('resize', computeSectionMetrics, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   if (backToTop) {
     backToTop.addEventListener('click', () => {
@@ -174,35 +221,51 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailErr = document.getElementById('email-error');
     const msgErr = document.getElementById('message-error');
 
+    if (!name || !email || !message) return null;
+
     [name, email, message].forEach(el => el.classList.remove('error'));
-    [nameErr, emailErr, msgErr].forEach(el => { el.textContent = ''; });
+    [nameErr, emailErr, msgErr].forEach(el => {
+      if (el) el.textContent = '';
+    });
+    if (formStatus) {
+      formStatus.textContent = '';
+      formStatus.className = 'form-status';
+    }
 
     let valid = true;
-    if (name.value.trim().length < 2) {
+    const cleanName = name.value.trim().slice(0, 100);
+    const cleanEmail = email.value.trim().slice(0, 150);
+    const cleanSubject = (subject ? subject.value : '')
+      .replace(/[\r\n]+/g, ' ')
+      .trim()
+      .slice(0, 120) || 'Portfolio Inquiry';
+    const cleanMessage = message.value.trim().slice(0, 1200);
+
+    if (cleanName.length < 2) {
       name.classList.add('error');
-      nameErr.textContent = 'Please enter your name.';
+      if (nameErr) nameErr.textContent = 'Please enter your name.';
       valid = false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.value.trim())) {
+    if (!emailRegex.test(cleanEmail)) {
       email.classList.add('error');
-      emailErr.textContent = 'Please enter a valid email address.';
+      if (emailErr) emailErr.textContent = 'Please enter a valid email address.';
       valid = false;
     }
 
-    if (message.value.trim().length < 10) {
+    if (cleanMessage.length < 10) {
       message.classList.add('error');
-      msgErr.textContent = 'Please enter a message (at least 10 characters).';
+      if (msgErr) msgErr.textContent = 'Please enter a message (at least 10 characters).';
       valid = false;
     }
 
     return valid
       ? {
-          name: name.value.trim(),
-          email: email.value.trim(),
-          subject: subject.value.trim() || 'Portfolio Inquiry',
-          message: message.value.trim()
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage
         }
       : null;
   }
@@ -267,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let filteredCommands = [...commands];
   let selectedIdx = 0;
+  let lastFocusedEl = null;
 
   function jumpTo(hash) {
     const target = document.querySelector(hash);
@@ -275,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderCommands() {
     if (!cmdList) return;
-    cmdList.innerHTML = '';
+    cmdList.replaceChildren();
     filteredCommands.forEach((cmd, idx) => {
       const li = document.createElement('li');
       const btn = document.createElement('button');
@@ -283,10 +347,21 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.className = `cmd-item${idx === selectedIdx ? ' selected' : ''}`;
       btn.setAttribute('role', 'option');
       btn.setAttribute('aria-selected', String(idx === selectedIdx));
-      btn.innerHTML = `
-        <span class="cmd-item-left"><i class="${cmd.icon}" aria-hidden="true"></i><span>${cmd.label}</span></span>
-        <span class="cmd-item-hint">${cmd.hint}</span>
-      `;
+
+      const left = document.createElement('span');
+      left.className = 'cmd-item-left';
+      const icon = document.createElement('i');
+      icon.className = cmd.icon;
+      icon.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = cmd.label;
+      left.append(icon, label);
+
+      const hint = document.createElement('span');
+      hint.className = 'cmd-item-hint';
+      hint.textContent = cmd.hint;
+
+      btn.append(left, hint);
       btn.addEventListener('click', () => {
         closePalette();
         cmd.action();
@@ -298,6 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openPalette() {
     if (!cmdModal || !cmdInput) return;
+    lastFocusedEl = document.activeElement;
     cmdModal.hidden = false;
     cmdInput.value = '';
     filteredCommands = [...commands];
@@ -307,8 +383,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closePalette() {
-    if (!cmdModal) return;
+    if (!cmdModal || cmdModal.hidden) return;
     cmdModal.hidden = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+  }
+
+  if (cmdModal) {
+    cmdModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusables = [cmdInput, ...cmdList.querySelectorAll('button')].filter(Boolean);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
   }
 
   if (cmdTrigger) cmdTrigger.addEventListener('click', openPalette);
@@ -357,10 +455,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Interactive 3D ESP32 IoT Topology Canvas ---
+  // --- Interactive 3D ESP32 IoT Topology Canvas (HiDPI & Visibility-Aware) ---
   const topoCanvas = document.getElementById('iot-topology-canvas');
   if (topoCanvas) {
     const ctx = topoCanvas.getContext('2d');
+    const logicalW = 460;
+    const logicalH = 320;
+
+    function configureCanvasScale() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      topoCanvas.width = logicalW * dpr;
+      topoCanvas.height = logicalH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    configureCanvasScale();
+
     const nodes = [
       { id: 'Mobile Bot', x: -120, y: 45, z: -70, type: 'mobile' },
       { id: 'ESP32 Relay 1', x: -75, y: -35, z: 45, type: 'relay' },
@@ -378,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { from: 1, to: 4, kind: 'out' }
     ];
 
-    const particles = links.map((link, i) => ({
+    const particles = links.map((_, i) => ({
       linkIdx: i,
       t: (i * 0.19) % 1,
       speed: 0.0065 + (i % 3) * 0.0015
@@ -390,6 +499,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastX = 0;
     let lastY = 0;
     let botPhase = 0;
+    let canvasInView = true;
+    let rafId = null;
 
     topoCanvas.addEventListener('pointerdown', (e) => {
       dragging = true;
@@ -404,12 +515,13 @@ document.addEventListener('DOMContentLoaded', () => {
       pitch = Math.max(-0.9, Math.min(0.9, pitch + (e.clientY - lastY) * 0.008));
       lastX = e.clientX;
       lastY = e.clientY;
+      if (reducedMotion || !rafId) drawFrame();
     });
 
     topoCanvas.addEventListener('pointerup', () => { dragging = false; });
     topoCanvas.addEventListener('pointercancel', () => { dragging = false; });
 
-    function project(x, y, z, w, h) {
+    function project(x, y, z) {
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
 
@@ -421,19 +533,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const fov = 420;
       const scale = fov / (fov + z2 + 120);
       return {
-        sx: w / 2 + x1 * scale,
-        sy: h / 2 + y2 * scale,
+        sx: logicalW / 2 + x1 * scale,
+        sy: logicalH / 2 + y2 * scale,
         scale,
         depth: z2
       };
     }
 
-    function drawTopology() {
-      const w = topoCanvas.width;
-      const h = topoCanvas.height;
+    function drawFrame() {
       const isDark = root.getAttribute('data-theme') !== 'light';
-
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, logicalW, logicalH);
 
       if (!dragging && !reducedMotion) {
         yaw += 0.0025;
@@ -442,13 +551,8 @@ document.addEventListener('DOMContentLoaded', () => {
         nodes[0].z = -65 + Math.cos(botPhase * 0.8) * 18;
       }
 
-      const projected = nodes.map((n, idx) => ({
-        ...n,
-        idx,
-        p: project(n.x, n.y, n.z, w, h)
-      }));
+      const projected = nodes.map(n => ({ ...n, p: project(n.x, n.y, n.z) }));
 
-      // Links
       links.forEach(link => {
         const a = projected[link.from].p;
         const b = projected[link.to].p;
@@ -460,7 +564,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.stroke();
       });
 
-      // Signal particles
       particles.forEach(pt => {
         if (!reducedMotion) pt.t = (pt.t + pt.speed) % 1;
         const link = links[pt.linkIdx];
@@ -475,26 +578,49 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fill();
       });
 
-      // Depth-sorted nodes
       projected.sort((a, b) => b.p.depth - a.p.depth).forEach(n => {
         const radius = n.type === 'collector' ? 8 * n.p.scale : 6.5 * n.p.scale;
         ctx.beginPath();
         ctx.arc(n.p.sx, n.p.sy, radius, 0, Math.PI * 2);
-
-        if (n.type === 'mobile') ctx.fillStyle = '#F87171';
-        else if (n.type === 'collector') ctx.fillStyle = '#38BDF8';
-        else ctx.fillStyle = isDark ? '#34D399' : '#059669';
-
+        ctx.fillStyle = n.type === 'mobile'
+          ? '#F87171'
+          : n.type === 'collector'
+            ? '#38BDF8'
+            : (isDark ? '#34D399' : '#059669');
         ctx.fill();
 
         ctx.font = '500 11px "JetBrains Mono", monospace';
         ctx.fillStyle = isDark ? '#E2E8F0' : '#0F172A';
         ctx.fillText(n.id, n.p.sx + radius + 6, n.p.sy + 4);
       });
-
-      requestAnimationFrame(drawTopology);
     }
 
-    drawTopology();
+    function tick() {
+      rafId = null;
+      if (!canvasInView || document.hidden || reducedMotion) return;
+      drawFrame();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function syncAnimation() {
+      if (canvasInView && !document.hidden && !reducedMotion) {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        canvasInView = entries[0].isIntersecting;
+        syncAnimation();
+      }, { threshold: 0.05 }).observe(topoCanvas);
+    }
+
+    document.addEventListener('visibilitychange', syncAnimation);
+    onThemeChange = drawFrame;
+    drawFrame();
+    syncAnimation();
   }
 });
